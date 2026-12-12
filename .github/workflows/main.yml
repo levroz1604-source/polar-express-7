@@ -5,24 +5,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - uses: actions/setup-java@v4
+          node-version: 22
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Setup Capacitor & Build APK
         run: |
-          mkdir www && mv index.html www/
+          mkdir -p www && cp index.html www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Polar Express 7" "com.detective.polarexpress" --web-dir=www
           npx cap add android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
           cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: PolarExpress7-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
